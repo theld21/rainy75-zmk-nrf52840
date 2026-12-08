@@ -1,3 +1,5 @@
 include:
   - board: nice_nano
     shield: ldt21
+  - board: nice_nano
+    shield: settings_reset
