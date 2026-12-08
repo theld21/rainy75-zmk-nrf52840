@@ -75,7 +75,7 @@ layers:
   - LEFT GUI
   - SPACE
   - LEFT ALT
-  - {t: LEFT GUI, h: FN}
+  - FN
   - LEFT ARROW
   - DOWN
   - RIGHT
@@ -155,7 +155,7 @@ layers:
   - {t: ▽, type: trans}
   - OUT TOG
   - {type: held}
-  - '&msc SCRL_LEFT'
+  - '&phone_tap'
   - '&phone_prev'
   - '&msc SCRL_RIGHT'
 combos:
