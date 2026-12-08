@@ -148,7 +148,7 @@ layers:
   - '&mkp MB5'
   - {t: ▽, type: trans}
   - {t: ▽, type: trans}
-  - '&msc SCRL_UP'
+  - '&phone_next'
   - {t: ▽, type: trans}
   - {t: ▽, type: trans}
   - {t: ▽, type: trans}
@@ -156,7 +156,7 @@ layers:
   - OUT TOG
   - {type: held}
   - '&msc SCRL_LEFT'
-  - '&msc SCRL_DOWN'
+  - '&phone_prev'
   - '&msc SCRL_RIGHT'
 combos:
 - p: [73, 74]
