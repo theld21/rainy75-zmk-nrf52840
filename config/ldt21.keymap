@@ -25,6 +25,26 @@
         };
     };
 
+    macros {
+        // Send one mouse-button tap to the phone over BLE, then go back to USB.
+        // Mouse buttons 4/5 are mapped to swipe gestures in iOS AssistiveTouch.
+        phone_next: phone_next {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            wait-ms = <50>;
+            tap-ms = <40>;
+            bindings = <&out OUT_BLE>, <&mkp MB5>, <&out OUT_USB>;
+        };
+
+        phone_prev: phone_prev {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            wait-ms = <50>;
+            tap-ms = <40>;
+            bindings = <&out OUT_BLE>, <&mkp MB4>, <&out OUT_USB>;
+        };
+    };
+
     behaviors {
         ctrlhold: ctrlhold {
             compatible = "zmk,behavior-hold-tap";
@@ -54,6 +74,7 @@
             label = "LDT";
         };
 
+        // FN+Up/Down: next/prev video on the phone (BLE), then back to USB
         // FN+,/. : mouse buttons 4/5, mapped to swipe gestures in iOS AssistiveTouch (TikTok)
         // FN+J/K: fast scroll (counts/sec) for iOS, where one wheel count only moves a few pixels
         fn_layer {
@@ -62,8 +83,8 @@
 &trans  &bt BT_SEL 0  &bt BT_SEL 1  &bt BT_SEL 2  &trans  &trans  &trans  &trans  &trans  &trans  &bt BT_CLR  &trans  &trans  &trans
 &trans  &trans        &trans        &trans        &trans  &trans  &trans  &trans  &trans  &trans  &trans      &trans  &trans  &trans
 &trans  &trans  &trans  &trans  &trans  &trans  &trans  &msc MOVE_Y(-120)  &msc MOVE_Y(120)  &trans  &trans  &trans  &trans  &trans
-&trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &mkp MB4  &mkp MB5  &trans  &trans  &msc SCRL_UP
-&trans  &trans        &trans        &trans        &out OUT_TOG  &trans  &msc SCRL_LEFT  &msc SCRL_DOWN  &msc SCRL_RIGHT
+&trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &mkp MB4  &mkp MB5  &trans  &trans  &phone_next
+&trans  &trans        &trans        &trans        &out OUT_TOG  &trans  &msc SCRL_LEFT  &phone_prev  &msc SCRL_RIGHT
             >;
 
             label = "FN";
